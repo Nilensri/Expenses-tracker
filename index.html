@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Expense Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Trip Expense Calculator</h1>
+        <div class="search-box">
+            <input type="text" placeholder="Search trips...">
+            <button>Search</button>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <img src="C:\Users\ADMIN\Downloads\paris-header.jpg" alt="Travel Banner">
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h2>Welcome to Trip Expense Calculator</h2>
+        <p>Plan your trips without worrying about splitting expenses. Our tool helps you calculate costs and divide them among friends or family, so you can focus on enjoying your journey.</p>
+    </section>
+
+   <!-- Image Gallery -->
+<section class="gallery">
+    <div class="gallery-item">
+        <img src="C:\Users\ADMIN\Desktop\exp 5\images\flight.jpeg" alt="Flight Costs">
+        <div class="caption">Flight Costs</div>
+    </div>
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Hotel Stays">
+        <div class="caption">Hotel Stays</div>
+    </div>
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1494475673543-6a6a27143b13" alt="Food Expenses">
+        <div class="caption">Food Expenses</div>
+    </div>
+    <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308" alt="Local Transport">
+        <div class="caption">Local Transport</div>
+    </div>
+</section>
+
+
+    <!-- Calculator Section -->
+    <section class="calculator">
+        <div class="calc-text">
+            <h2>Calculate Your Trip Expenses</h2>
+            <p>Enter your total trip costs and the number of people sharing. Our calculator will split the cost equally among all members.</p>
+        </div>
+        <div class="calc-form">
+            <label>Total Trip Cost ($):</label>
+            <input type="number" id="totalCost" placeholder="Enter total cost">
+            
+            <label>Number of People:</label>
+            <input type="number" id="numPeople" placeholder="Enter number of people">
+
+            <button onclick="calculateExpense()">Calculate</button>
+            <p id="result"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Trip Expense Calculator | Designed for Web Technology Lab</p>
+    </footer>
+
+    <script>
+        function calculateExpense() {
+            let total = parseFloat(document.getElementById('totalCost').value);
+            let people = parseInt(document.getElementById('numPeople').value);
+            if (isNaN(total) || isNaN(people) || people <= 0) {
+                document.getElementById('result').textContent = "Please enter valid numbers.";
+                return;
+            }
+            let perPerson = (total / people).toFixed(2);
+            document.getElementById('result').textContent = `Each person should pay: $${perPerson}`;
+        }
+    </script>
+
+</body>
+</html>
